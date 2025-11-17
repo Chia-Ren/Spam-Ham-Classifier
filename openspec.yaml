@@ -1,0 +1,32 @@
+openapi: 3.0.0
+info:
+  title: Email Spam Classifier API
+  version: 1.0.0
+  description: Classifies messages as spam or ham
+servers:
+  - url: http://localhost:8000
+paths:
+  /predict:
+    post:
+      summary: Predict if a message is spam or ham
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                text:
+                  type: string
+                  example: "Congratulations! You won a free ticket!"
+      responses:
+        "200":
+          description: Classification result
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  label:
+                    type: string
+                    example: "spam"
